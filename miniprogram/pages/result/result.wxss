@@ -1,0 +1,242 @@
+.page {
+  min-height: 100vh;
+  padding: 32rpx 32rpx 60rpx;
+  background: linear-gradient(180deg, #fef9f0 0%, #f5f0e8 100%);
+  box-sizing: border-box;
+}
+
+/* 卡片 */
+.card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 28rpx;
+  box-shadow: 0 2rpx 20rpx rgba(139, 119, 90, 0.08);
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #5d4037;
+  margin-bottom: 24rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 2rpx solid #efebe9;
+}
+
+/* 基本信息 */
+.info-row {
+  display: flex;
+  padding: 12rpx 0;
+  font-size: 28rpx;
+}
+
+.info-key {
+  width: 100rpx;
+  color: #a1887f;
+  flex-shrink: 0;
+}
+
+.info-val {
+  color: #3e2723;
+}
+
+/* 四柱 */
+.pillars {
+  display: flex;
+  justify-content: space-around;
+  gap: 12rpx;
+}
+
+.pillar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  padding: 16rpx 8rpx;
+  border-radius: 16rpx;
+  background: #faf7f2;
+}
+
+.pillar-day {
+  background: #f3e5d8;
+  box-shadow: 0 2rpx 12rpx rgba(139, 119, 90, 0.15);
+}
+
+.pillar-label {
+  font-size: 22rpx;
+  color: #a1887f;
+  margin-bottom: 8rpx;
+}
+
+.pillar-stem,
+.pillar-branch {
+  font-size: 36rpx;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.pillar-god {
+  font-size: 20rpx;
+  color: #8d6e63;
+  margin-top: 6rpx;
+  padding: 2rpx 12rpx;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 20rpx;
+}
+
+.day-master {
+  background: #8d6e63;
+  color: #fff;
+}
+
+/* 五行色 */
+.element-wood { color: #4caf50; }
+.element-fire { color: #f44336; }
+.element-earth { color: #ff9800; }
+.element-metal { color: #ffc107; }
+.element-water { color: #2196f3; }
+
+.na-yin {
+  text-align: center;
+  font-size: 24rpx;
+  color: #a1887f;
+  margin-top: 20rpx;
+}
+
+/* 五行分析 */
+.element-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 18rpx;
+}
+
+.element-name {
+  width: 40rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  text-align: center;
+}
+
+.element-bar-wrap {
+  flex: 1;
+  height: 18rpx;
+  background: #f0ebe3;
+  border-radius: 9rpx;
+  overflow: hidden;
+}
+
+.element-bar {
+  height: 100%;
+  border-radius: 9rpx;
+  min-width: 18rpx;
+}
+
+.element-bar.element-wood { background: #4caf50; }
+.element-bar.element-fire { background: #f44336; }
+.element-bar.element-earth { background: #ff9800; }
+.element-bar.element-metal { background: #ffc107; }
+.element-bar.element-water { background: #2196f3; }
+
+.element-info {
+  width: 100rpx;
+  font-size: 24rpx;
+  color: #8d6e63;
+  text-align: right;
+}
+
+/* 大运 */
+.cycle-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.cycle-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  width: calc(50% - 8rpx);
+  padding: 16rpx;
+  background: #faf7f2;
+  border-radius: 12rpx;
+  box-sizing: border-box;
+}
+
+.cycle-age {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #5d4037;
+  min-width: 64rpx;
+}
+
+.cycle-pillar {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #3e2723;
+}
+
+.cycle-year {
+  font-size: 22rpx;
+  color: #a1887f;
+}
+
+/* AI 提示词 */
+.prompt-preview {
+  padding: 20rpx;
+  background: #faf7f2;
+  border-radius: 12rpx;
+  font-size: 22rpx;
+  color: #5d4037;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  max-height: 400rpx;
+  overflow-y: auto;
+  margin-bottom: 20rpx;
+}
+
+.copy-btn {
+  width: 100%;
+  padding: 20rpx 0;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #8d6e63;
+  background: #faf7f2;
+  border: 1rpx solid #d7ccc8;
+  border-radius: 32rpx;
+}
+
+.copy-btn::after {
+  border: none;
+}
+
+/* 底部操作 */
+.actions {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 16rpx;
+  padding: 0 8rpx;
+}
+
+.action-btn {
+  flex: 1;
+  padding: 22rpx 0;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #fff;
+  background: linear-gradient(135deg, #8d6e63 0%, #5d4037 100%);
+  border: none;
+  border-radius: 40rpx;
+  box-shadow: 0 4rpx 18rpx rgba(93, 64, 55, 0.3);
+}
+
+.action-btn::after {
+  border: none;
+}
+
+.action-btn.secondary {
+  background: #fff;
+  color: #6d4c41;
+  border: 1rpx solid #d7ccc8;
+  box-shadow: none;
+}

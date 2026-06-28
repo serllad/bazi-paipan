@@ -1,0 +1,82 @@
+<scroll-view class="page" scroll-y>
+  <!-- 基本信息 -->
+  <view class="card">
+    <view class="card-title">基本信息</view>
+    <view class="info-row"><text class="info-key">姓名</text><text class="info-val">{{result.name || '未填写'}}</text></view>
+    <view class="info-row"><text class="info-key">性别</text><text class="info-val">{{result.gender === 'male' ? '男' : '女'}}</text></view>
+    <view class="info-row"><text class="info-key">出生</text><text class="info-val">{{result.year}}年{{result.month}}月{{result.day}}日 {{hourStr}}:{{minStr}}</text></view>
+    <view class="info-row"><text class="info-key">生肖</text><text class="info-val">{{result.zodiac}}</text></view>
+  </view>
+
+  <!-- 四柱八字 -->
+  <view class="card">
+    <view class="card-title">四柱八字</view>
+    <view class="pillars">
+      <view class="pillar">
+        <view class="pillar-label">年柱</view>
+        <view class="pillar-stem {{yearStemClass}}">{{result.yearStemName}}</view>
+        <view class="pillar-branch {{yearBranchClass}}">{{result.yearBranchName}}</view>
+        <view class="pillar-god">{{result.tenGods.year}}</view>
+      </view>
+      <view class="pillar">
+        <view class="pillar-label">月柱</view>
+        <view class="pillar-stem {{monthStemClass}}">{{result.monthStemName}}</view>
+        <view class="pillar-branch {{monthBranchClass}}">{{result.monthBranchName}}</view>
+        <view class="pillar-god">{{result.tenGods.month}}</view>
+      </view>
+      <view class="pillar pillar-day">
+        <view class="pillar-label">日柱</view>
+        <view class="pillar-stem {{dayStemClass}}">{{result.dayStemName}}</view>
+        <view class="pillar-branch {{dayBranchClass}}">{{result.dayBranchName}}</view>
+        <view class="pillar-god day-master">日主</view>
+      </view>
+      <view class="pillar">
+        <view class="pillar-label">时柱</view>
+        <view class="pillar-stem {{hourStemClass}}">{{result.hourStemName}}</view>
+        <view class="pillar-branch {{hourBranchClass}}">{{result.hourBranchName}}</view>
+        <view class="pillar-god">{{result.tenGods.hour}}</view>
+      </view>
+    </view>
+    <view class="na-yin">纳音：{{result.naYin}}</view>
+  </view>
+
+  <!-- 五行分析 -->
+  <view class="card">
+    <view class="card-title">五行分析</view>
+    <view class="elements">
+      <view class="element-row" wx:for="{{result.fiveElements.details}}" wx:key="element">
+        <view class="element-name">{{item.element}}</view>
+        <view class="element-bar-wrap">
+          <view class="element-bar element-{{item.element}}" style="width: {{item.percent}}%"></view>
+        </view>
+        <view class="element-info">{{item.count}}个（{{item.status}}）</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 大运 -->
+  <view class="card">
+    <view class="card-title">大运流年</view>
+    <view class="cycle-list">
+      <view class="cycle-row" wx:for="{{result.majorCycles}}" wx:key="age" wx:if="{{index < 6}}">
+        <view class="cycle-age">{{item.age}}岁</view>
+        <view class="cycle-pillar">{{item.stemName}}{{item.branchName}}</view>
+        <view class="cycle-year">{{item.startYear}}年起</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- AI 提示词 -->
+  <view class="card">
+    <view class="card-title">AI 智能解读</view>
+    <view class="prompt-preview">{{aiPrompt}}</view>
+    <button class="copy-btn" bindtap="onCopyPrompt">一键复制提示词</button>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="actions">
+    <button class="action-btn secondary" bindtap="onSave">保存排盘</button>
+    <button class="action-btn" open-type="share">分享好友</button>
+    <button class="action-btn secondary" bindtap="onBack">重新排盘</button>
+  </view>
+</scroll-view>

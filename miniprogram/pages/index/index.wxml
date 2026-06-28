@@ -1,0 +1,76 @@
+<view class="page">
+  <view class="title">问诊八字排盘</view>
+  <view class="subtitle">传统文化学习工具</view>
+
+  <!-- 姓名 -->
+  <view class="field">
+    <view class="label">姓名</view>
+    <view class="input-wrap"><input class="input" placeholder="请输入姓名（选填）" value="{{name}}" bindinput="onNameInput" /></view>
+  </view>
+
+  <!-- 性别 -->
+  <view class="field">
+    <view class="label">性别</view>
+    <view class="gender-group">
+      <view class="gender-option {{gender === 'male' ? 'active' : ''}}" bindtap="onGenderTap" data-value="male">男</view>
+      <view class="gender-option {{gender === 'female' ? 'active' : ''}}" bindtap="onGenderTap" data-value="female">女</view>
+    </view>
+  </view>
+
+  <!-- 日历类型 -->
+  <view class="field">
+    <view class="label">日期类型</view>
+    <view class="toggle-group">
+      <view class="toggle-option {{calendarType === 'solar' ? 'active' : ''}}" bindtap="onCalendarTypeTap" data-value="solar">公历（阳历）</view>
+      <view class="toggle-option {{calendarType === 'lunar' ? 'active' : ''}}" bindtap="onCalendarTypeTap" data-value="lunar">农历（阴历）</view>
+    </view>
+  </view>
+
+  <!-- 日期 -->
+  <view class="field">
+    <view class="label">出生日期</view>
+    <picker mode="date" value="{{date}}" bindchange="onDateChange" end="{{today}}">
+      <view class="picker-display">{{date || '请选择日期'}}</view>
+    </picker>
+  </view>
+
+  <!-- 时间 -->
+  <view class="field">
+    <view class="label">出生时间</view>
+    <picker mode="time" value="{{time}}" bindchange="onTimeChange">
+      <view class="picker-display">{{time || '请选择时间'}}</view>
+    </picker>
+  </view>
+
+  <!-- 高级选项 -->
+  <view class="field">
+    <view class="advanced-toggle" bindtap="onToggleAdvanced">
+      <text>高级选项</text>
+      <text class="arrow {{showAdvanced ? 'open' : ''}}">›</text>
+    </view>
+  </view>
+
+  <block wx:if="{{showAdvanced}}">
+    <view class="advanced-box">
+      <view class="field">
+        <view class="label">真太阳时校正</view>
+        <view class="tip">输入出生地经度，自动校正真太阳时</view>
+        <view class="longitude-row">
+          <input class="input small" type="digit" placeholder="经度（如 116.4）" value="{{longitude}}" bindinput="onLongitudeInput" />
+          <text class="unit">°</text>
+        </view>
+      </view>
+
+      <view class="field">
+        <view class="label">子时换日</view>
+        <view class="toggle-group">
+          <view class="toggle-option {{midnightType === '23' ? 'active' : ''}}" bindtap="onMidnightTap" data-value="23">23:00 换日柱</view>
+          <view class="toggle-option {{midnightType === '0' ? 'active' : ''}}" bindtap="onMidnightTap" data-value="0">00:00 换日柱</view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 开始排盘按钮 -->
+  <button class="submit-btn" bindtap="onStartTap">开始排盘</button>
+</view>

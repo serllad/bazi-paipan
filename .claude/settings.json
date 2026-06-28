@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "weapp-agent-mcp": {
+      "command": "weapp-agent-mcp",
+      "env": {
+        "WEAPP_WS_ENDPOINT": "ws://localhost:9420"
+      }
+    }
+  }
+}

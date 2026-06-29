@@ -12,3 +12,9 @@ $RECYCLE.BIN/
 
 # Node.js
 node_modules/
+
+# Claude Code (local config)
+.claude/
+
+# WeChat DevTools private config
+project.private.config.json

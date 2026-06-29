@@ -54,6 +54,9 @@ Component({
     },
   },
   methods: {
+    onOpenChat: function () {
+      wx.navigateTo({ url: '/pages/chat/chat' })
+    },
     onCopyPrompt: function () {
       wx.setClipboardData({
         data: this.data.aiPrompt,

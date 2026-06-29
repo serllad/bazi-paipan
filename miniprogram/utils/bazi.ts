@@ -309,13 +309,19 @@ export function analyzeFiveElements(
   stems.forEach(s => { counts[STEM_ELEMENT[s]] += 1 })
   branches.forEach(b => { counts[BRANCH_ELEMENT[b]] += 1 })
 
-  const total = 8
-  const details = ELEMENTS.map(el => ({
-    element: el,
-    count: counts[el],
-    percent: Math.round((counts[el] / total) * 100),
-    status: counts[el] > 3 ? '旺' : counts[el] < 1 ? '弱' : '平',
-  }))
+  var cssMap: Record<string, string> = { '木': 'wood', '火': 'fire', '土': 'earth', '金': 'metal', '水': 'water' }
+  var total = 8
+  var details = ELEMENTS.map(function (el) {
+    var cnt = counts[el]
+    var pct = Math.round((cnt / total) * 100)
+    return {
+      element: el,
+      count: cnt,
+      percent: pct,
+      status: cnt > 3 ? '旺' : cnt < 1 ? '弱' : '平',
+      css: cssMap[el],
+    }
+  })
 
   return { counts, details }
 }
@@ -384,7 +390,7 @@ export function getMajorCycles(
 
 export interface FiveElementsResult {
   counts: Record<string, number>
-  details: { element: string; count: number; percent: number; status: string }[]
+  details: { element: string; count: number; percent: number; status: string; css: string }[]
 }
 
 export interface BaziResult {

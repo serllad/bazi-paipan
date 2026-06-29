@@ -1,0 +1,199 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #faf7f2;
+}
+
+/* API Key 栏 */
+.api-key-bar {
+  display: flex;
+  gap: 16rpx;
+  padding: 16rpx 24rpx;
+  background: #fff3e0;
+  border-bottom: 1rpx solid #ffe0b2;
+}
+
+.key-input {
+  flex: 1;
+  padding: 14rpx 20rpx;
+  background: #fff;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+  color: #3e2723;
+}
+
+.key-save-btn {
+  padding: 14rpx 28rpx;
+  font-size: 24rpx;
+  color: #fff;
+  background: #ff9800;
+  border: none;
+  border-radius: 12rpx;
+}
+
+.key-save-btn::after { border: none; }
+
+/* 聊天区 */
+.chat-area {
+  flex: 1;
+  padding: 24rpx 24rpx 0;
+  overflow-y: auto;
+}
+
+/* 欢迎区 */
+.welcome {
+  padding: 40rpx 0;
+  text-align: center;
+}
+
+.welcome-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.welcome-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #5d4037;
+  margin-bottom: 16rpx;
+}
+
+.welcome-desc {
+  font-size: 26rpx;
+  color: #a1887f;
+  margin-bottom: 32rpx;
+  line-height: 1.6;
+  padding: 0 20rpx;
+}
+
+.welcome-hints {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  padding: 0 16rpx;
+}
+
+.hint {
+  padding: 24rpx 28rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  color: #5d4037;
+  text-align: left;
+  box-shadow: 0 2rpx 12rpx rgba(139, 119, 90, 0.06);
+}
+
+/* 消息 */
+.msg {
+  margin-bottom: 28rpx;
+}
+
+.msg-role {
+  font-size: 22rpx;
+  color: #a1887f;
+  margin-bottom: 8rpx;
+  padding-left: 8rpx;
+}
+
+.msg-role.ai {
+  color: #8d6e63;
+}
+
+.msg-content {
+  padding: 20rpx 24rpx;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  line-height: 1.7;
+  color: #3e2723;
+}
+
+.msg-content.user {
+  background: #e8e0d5;
+  margin-left: 40rpx;
+}
+
+.msg-content.ai {
+  background: #fff;
+  box-shadow: 0 2rpx 12rpx rgba(139, 119, 90, 0.06);
+}
+
+.msg-text {
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.msg-rich {
+  word-break: break-all;
+}
+
+/* 加载动画 */
+.loading {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 20rpx 28rpx;
+}
+
+.dot-flash {
+  display: flex;
+  gap: 8rpx;
+}
+
+.dot {
+  width: 12rpx;
+  height: 12rpx;
+  background: #bcaaa4;
+  border-radius: 50%;
+  animation: flash 1.4s infinite ease-in-out both;
+}
+
+.dot:nth-child(1) { animation-delay: -0.32s; }
+.dot:nth-child(2) { animation-delay: -0.16s; }
+.dot:nth-child(3) { animation-delay: 0s; }
+
+@keyframes flash {
+  0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); }
+  40% { opacity: 1; transform: scale(1); }
+}
+
+.loading-text {
+  font-size: 24rpx;
+  color: #bcaaa4;
+}
+
+/* 输入区 */
+.input-bar {
+  display: flex;
+  gap: 16rpx;
+  padding: 16rpx 24rpx;
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 1rpx solid #efebe9;
+}
+
+.msg-input {
+  flex: 1;
+  padding: 18rpx 24rpx;
+  background: #f5f0e8;
+  border-radius: 24rpx;
+  font-size: 28rpx;
+  color: #3e2723;
+}
+
+.send-btn {
+  padding: 18rpx 32rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #fff;
+  background: linear-gradient(135deg, #8d6e63 0%, #5d4037 100%);
+  border: none;
+  border-radius: 24rpx;
+}
+
+.send-btn::after { border: none; }
+
+.send-btn[disabled] {
+  background: #d7ccc8;
+  color: #fff;
+}

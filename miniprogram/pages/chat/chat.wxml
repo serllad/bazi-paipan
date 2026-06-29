@@ -1,0 +1,51 @@
+<view class="page">
+  <!-- API Key 设置（首次使用） -->
+  <view class="api-key-bar" wx:if="{{!hasKey}}">
+    <input class="key-input" type="text" placeholder="请输入 DeepSeek API Key" value="{{apiKey}}" bindinput="onKeyInput" />
+    <button class="key-save-btn" bindtap="onSaveKey">保存</button>
+  </view>
+
+  <!-- 聊天区域 -->
+  <scroll-view class="chat-area" scroll-y scroll-into-view="{{scrollToId}}" enhanced show-scrollbar="{{false}}">
+    <!-- 欢迎提示 -->
+    <view class="welcome" wx:if="{{messages.length === 0}}">
+      <view class="welcome-icon">🧘</view>
+      <view class="welcome-title">AI 命理分析助手</view>
+      <view class="welcome-desc">已根据你的八字命盘生成分析上下文，你可以直接询问：</view>
+      <view class="welcome-hints">
+        <view class="hint" bindtap="onHintTap" data-text="请分析我的八字整体格局和五行配置">🔮 分析整体格局和五行配置</view>
+        <view class="hint" bindtap="onHintTap" data-text="我的日主是什么？有什么性格特征？">☀️ 日主特征和性格分析</view>
+        <view class="hint" bindtap="onHintTap" data-text="我目前的大运走势如何？">📈 当前大运走势解读</view>
+        <view class="hint" bindtap="onHintTap" data-text="我的事业和财运发展方向是什么？">💰 事业财运发展方向</view>
+      </view>
+    </view>
+
+    <!-- 消息列表 -->
+    <view class="msg" wx:for="{{messages}}" wx:key="id" id="msg-{{item.id}}">
+      <view class="msg-role" wx:if="{{item.role === 'user'}}">👤 你</view>
+      <view class="msg-role ai" wx:else>🤖 AI 解读</view>
+      <view class="msg-content {{item.role}}">
+        <text class="msg-text" wx:if="{{item.role === 'user'}}">{{item.content}}</text>
+        <rich-text class="msg-rich" wx:else nodes="{{item.html}}"></rich-text>
+      </view>
+    </view>
+
+    <!-- 加载中 -->
+    <view class="loading" wx:if="{{loading}}">
+      <view class="dot-flash">
+        <view class="dot"></view>
+        <view class="dot"></view>
+        <view class="dot"></view>
+      </view>
+      <text class="loading-text">AI 正在分析你的命盘...</text>
+    </view>
+
+    <view id="bottom"></view>
+  </scroll-view>
+
+  <!-- 输入区 -->
+  <view class="input-bar">
+    <input class="msg-input" placeholder="输入你的问题..." value="{{inputText}}" bindinput="onInput" confirm-type="send" bindconfirm="onSend" />
+    <button class="send-btn" bindtap="onSend" disabled="{{!inputText || loading}}">发送</button>
+  </view>
+</view>
